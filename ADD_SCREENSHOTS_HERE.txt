@@ -1,0 +1,1 @@
+After importing the CSV and running the SPL searches in Splunk, save genuine screenshots of your own results in this folder. Do not use fabricated screenshots.

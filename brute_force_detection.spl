@@ -1,0 +1,29 @@
+# Replace index=main if you imported the CSV into a different index.
+# 1) Overview of authentication events
+index=main
+| stats count by status event_id
+
+# 2) Detect 5 or more failed logins from one source IP in a 10-minute bucket
+index=main status=failure
+| eval _time=strptime(timestamp, "%Y-%m-%dT%H:%M:%SZ")
+| bin _time span=10m
+| stats count as failed_attempts values(username) as targeted_accounts values(host) as destination_hosts by src_ip _time
+| where failed_attempts >= 5
+| sort - failed_attempts
+
+# 3) Identify accounts targeted by each source IP
+index=main status=failure
+| stats count as failures dc(username) as unique_accounts values(username) as accounts by src_ip
+| sort - failures
+
+# 4) Look for successful authentication after repeated failures (review manually)
+index=main
+| eval _time=strptime(timestamp, "%Y-%m-%dT%H:%M:%SZ")
+| sort 0 src_ip _time
+| streamstats window=10 current=f count(eval(status="failure")) as prior_failures by src_ip
+| where status="success" AND prior_failures >= 5
+| table timestamp src_ip username host status prior_failures
+
+# 5) Visualize failed logins over time
+index=main status=failure
+| timechart span=5m count by src_ip

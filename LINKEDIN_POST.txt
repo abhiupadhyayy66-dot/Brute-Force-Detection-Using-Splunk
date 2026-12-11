@@ -1,0 +1,13 @@
+I built a self-directed SOC Analyst L1 home lab: Brute-Force Login Detection Using Splunk.
+
+In this project, I:
+• Ingested synthetic Windows-style authentication events into Splunk.
+• Wrote SPL searches to identify repeated failed logins by source IP.
+• Reviewed targeted accounts and checked for successful logins after repeated failures.
+• Prepared an investigation report with evidence, limitations, and SOC L1 escalation recommendations.
+
+Tools: Splunk, SPL, authentication log analysis.
+
+This is a simulated learning project using synthetic data, not production environment experience.
+
+#CyberSecurity #SOCAnalyst #Splunk #SIEM #BlueTeam #IncidentResponse
